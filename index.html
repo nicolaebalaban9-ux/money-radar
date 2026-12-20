@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Money Radar</title>
+<meta name="claude:search" content="Money Radar — сайт о деньгах в Молдове: официальный курс валют НБМ, курсы покупки и продажи доллара в банках, рейтинг депозитов в леях, что подорожало и подешевело по данным статистики. Есть калькуляторы обмена валюты, дохода по депозиту после налога и потерь от инфляции. Тёмно-синий и ледяной дизайн с розовым акцентом, как финансовое издание.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--mut:light-dark(#3d5a66,#9fbcc6);--card:light-dark(#ffffff,#0b2f3e);--line:light-dark(#b9dbe6,#174556);--hot:#ff2e7e;--deep:#06222e;--ice:#dff1f7;--up:light-dark(#c4004e,#ff6fa5);--down:light-dark(#00745a,#5fe0b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px}
+p{max-width:68ch}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;margin:0 0 28px}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:500}
+.src{font-size:13px;color:var(--mut);margin-top:16px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--ice)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;color:var(--ice);flex:none}
+.logo i{width:30px;height:30px;border-radius:50%;border:2px solid var(--hot);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hot)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;text-decoration:none;color:#bfe3ee;font-size:15px;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:#0d3a4c;color:#fff}
+@media(max-width:700px){.top .wrap{gap:12px}.nav{margin-left:0}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top"><i></i>Money Radar</a>
+<nav class="nav scroll">
+<a href="#valuta">Валюта</a><a href="#depozity">Депозиты</a><a href="#ceny">Цены</a><a href="#vozmozhnosti">Возможности</a><a href="#ekonomiya">Экономия</a>
+</nav></div></header>
+
+<style>
+.hero{background:var(--deep);color:var(--ice);padding:56px 0 64px;border:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.03;margin:0 0 18px;color:#fff}
+.hero h1 b{color:var(--hot);font-weight:600}
+.hero p{color:#bfe3ee;font-size:17px;margin:0 0 26px}
+.date{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#9fd2e2;margin-bottom:18px}
+.date::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 6px #ff2e7e33}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#174556;border-radius:20px;overflow:hidden}
+.fig{background:#0b2f3e;padding:22px 22px 20px}
+.fig span{display:block;font-size:13px;color:#9fd2e2}
+.fig .num{display:block;font-size:clamp(28px,3.4vw,40px);color:#fff;margin:4px 0 2px}
+.fig small{font-size:13px;color:#9fd2e2}
+.fig.hot{background:var(--hot)}.fig.hot span,.fig.hot small{color:#ffe3ee}
+.radar{position:relative;aspect-ratio:1;max-width:460px;margin-left:auto;width:100%}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:200px 200px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--hot);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:14px;min-height:48px}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.radar{max-width:320px;margin:0 auto;order:-1}}
+</style>
+<section class="hero" id="top"><div class="wrap grid">
+<div>
+<div class="date">Данные на 20 декабря 2026</div>
+<h1>Цены растут на <b>11,5%</b> в год. Узнай, где твои деньги не тают.</h1>
+<p>Курсы валют, ставки банков и цены в Молдове на одной странице, по официальным данным. Посчитай, где выгоднее обменять, куда положить и сколько можно сэкономить.</p>
+<div class="figs">
+<div class="fig"><span>Евро, курс НБМ</span><b class="num">20,0621</b><small>лей за 1 €</small></div>
+<div class="fig"><span>Доллар, курс НБМ</span><b class="num">18,7461</b><small>лей за 1 $</small></div>
+<div class="fig hot"><span>Инфляция за год</span><b class="num">11,5%</b><small>ноябрь 2026</small></div>
+<div class="fig"><span>Лучший депозит</span><b class="num">10,0%</b><small>в леях, 13 месяцев</small></div>
+</div>
+</div>
+<div class="radar" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff2e7e" stop-opacity=".35"/><stop offset="1" stop-color="#ff2e7e" stop-opacity="0"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e7e" stop-opacity="0"/><stop offset="1" stop-color="#ff2e7e" stop-opacity=".55"/></linearGradient></defs>
+<circle cx="200" cy="200" r="196" fill="#0b2f3e" stroke="#174556"/>
+<g fill="none" stroke="#1d5a6f" stroke-width="1"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="50"/><path d="M200 4v392M4 200h392"/></g>
+<path class="sweep" d="M200 200 L396 200 A196 196 0 0 0 338 61 Z" fill="url(#s)"/>
+<circle cx="200" cy="200" r="70" fill="url(#g)"/>
+<g font-family="Space Grotesk,sans-serif" font-size="15" fill="#dff1f7">
+<circle cx="290" cy="120" r="7" fill="#ff2e7e"/><text x="302" y="125">Депозит 10%</text>
+<circle cx="120" cy="140" r="6" fill="#5fe0b9"/><text x="34" y="125">€ 20,06</text>
+<circle cx="135" cy="285" r="6" fill="#5fe0b9"/><text x="60" y="312">$ 18,75</text>
+<circle cx="285" cy="290" r="7" fill="#ff2e7e"/><text x="250" y="322">Газ +56%</text>
+</g>
+<circle cx="200" cy="200" r="6" fill="#fff"/>
+</svg>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{margin:0 0 16px;font-size:22px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.out{margin-top:18px;padding:18px;border-radius:16px;background:var(--deep);color:var(--ice)}
+.out .num{font-size:clamp(26px,3vw,34px);color:#fff;display:block}
+.out small{color:#9fd2e2}
+.seg{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:14px}
+.seg button{flex:1;font:600 15px Inter,sans-serif;border:0;border-radius:10px;padding:10px;min-height:44px;background:transparent;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #06222e22}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+tr.best td{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--hot);color:#fff;margin-left:6px;vertical-align:1px}
+.old{color:var(--mut);font-size:12px;display:block;font-weight:400}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3>div:first-child{grid-column:1/-1}}
+</style>
+<section id="valuta"><div class="wrap">
+<h2>Где выгоднее обменять доллар</h2>
+<p class="lead">Разница между банками на 1 000 $ доходит до 130 лей. Официальный курс НБМ — ориентир, по нему никто не меняет: у банка всегда своя цена покупки и продажи.</p>
+<div class="two">
+<div class="panel">
+<h3>Калькулятор обмена</h3>
+<div class="seg" role="group" aria-label="Что делаете">
+<button id="mSell" aria-pressed="true">Продаю $</button><button id="mBuy" aria-pressed="false">Покупаю $</button>
+</div>
+<div class="row3">
+<div><label for="amt">Сумма, $</label><input id="amt" type="number" inputmode="decimal" min="0" value="500"></div>
+<div><label>Лучший банк</label><div id="bestName" class="num" style="font-size:18px;padding-top:12px"></div></div>
+<div><label>Курс</label><div id="bestRate" class="num" style="font-size:18px;padding-top:12px"></div></div>
+</div>
+<div class="out"><small id="outLbl">Получите в лучшем банке</small><b class="num" id="outVal"></b><small id="outGain"></small></div>
+<p class="src">Евро по банкам пока не сравниваем: для него проверенных данных на сегодня нет. Официальный курс: 1 € = 20,0621 лей.</p>
+</div>
+<div class="panel">
+<h3>Курс доллара в банках</h3>
+<div class="scroll"><table class="stack" id="fx"><thead><tr><th>Банк</th><th>Покупает $</th><th>Продаёт $</th><th>Разница</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Курсы на табло банков, лей за 1 $. Даты обновления — у названия банка. Источник: <a href="https://allratestoday.com/bank-exchange-rate-api/md/">AllRatesToday</a>, официальный курс — <a href="https://bnm.md/ro/print/node/50252">НБМ</a>. Перед обменом проверь курс в отделении.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center}
+.bar .n{font-size:15px;line-height:1.25}.bar .n small{display:block;color:var(--mut);font-size:13px}
+.bar .t{height:30px;background:var(--bg);border-radius:8px;overflow:hidden;position:relative}
+.bar .f{height:100%;background:var(--deep);border-radius:8px}
+:root[data-theme=dark] .bar .f{background:#5fb8d4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .f{background:#5fb8d4}}
+.bar .f.top{background:var(--hot)!important}
+.bar .v{font:600 17px "Space Grotesk",sans-serif;text-align:right}
+.infl{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--hot)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.real{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#174556;border-radius:16px;overflow:hidden;margin-top:18px}
+.real div{background:var(--deep);color:var(--ice);padding:14px}
+.real small{display:block;color:#9fd2e2;font-size:13px}.real b{font:600 22px "Space Grotesk",sans-serif;color:#fff}
+.real b.neg{color:#ff6fa5}.real b.pos{color:#5fe0b9}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .t{grid-column:1/-1;grid-row:2}.real{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="depozity"><div class="wrap">
+<h2>Депозит в леях: лучший даёт 10%, но цены растут быстрее</h2>
+<p class="lead">Сравнение ставок на 12–13 месяцев. Розовая линия — инфляция 11,5%: всё, что левее неё, после налога в 6% проигрывает росту цен. Депозит всё равно лучше, чем держать деньги дома: так потеря меньше.</p>
+<div class="two">
+<div class="panel"><h3>Ставки банков, % годовых</h3><div class="bars" id="dep"></div>
+<p class="src">Ставки с бонусами за открытие онлайн или новые деньги, условия у каждого банка свои. Проверено 6–19 декабря 2026. Источник: <a href="https://www.finmarket.md/depozite">finmarket.md</a>. Налог 6% с процентов удерживает банк.</p></div>
+<div class="panel"><h3>Сколько заработаешь</h3>
+<div class="row2">
+<div><label for="dAmt">Сумма, лей</label><input id="dAmt" type="number" inputmode="decimal" min="0" value="50000"></div>
+<div><label for="dBank">Банк</label><select id="dBank"></select></div>
+</div>
+<div class="out"><small>Доход за год после налога 6%</small><b class="num" id="dOut"></b><small id="dNote"></small></div>
+<div class="real">
+<div><small>Ставка после налога</small><b id="rNet"></b></div>
+<div><small>Инфляция</small><b>11,5%</b></div>
+<div><small>Реально за год</small><b id="rReal"></b></div>
+</div>
+<p class="src">Учётная ставка НБМ — 11%, сохранена 17 декабря 2026 (<a href="https://bnm.md/ro/printpdf/content/decizia-de-politica-monetara-17122026">НБМ</a>). Это не финансовый совет: перед открытием депозита прочитай договор.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.prices{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.pb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0}
+.pb .t{height:22px;border-radius:6px;background:var(--bg)}
+.pb .f{height:100%;border-radius:6px;background:var(--up)}
+.pb .v{font:600 16px "Space Grotesk",sans-serif;text-align:right;color:var(--up)}
+.cheap{display:grid;gap:12px}
+.cheap div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cheap b{font:600 18px "Space Grotesk",sans-serif;color:var(--down)}
+.cheap h3{margin:0 0 4px;font-size:20px}
+.month{margin-top:20px;padding:18px;border-radius:16px;background:var(--hot);color:#fff}
+.month b{font:600 30px "Space Grotesk",sans-serif;display:block}
+@media(max-width:860px){.prices{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pb{grid-template-columns:minmax(0,1fr) 4.5em}.pb .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="ceny"><div class="wrap">
+<h2>Что подорожало за год: топливо и коммуналка впереди</h2>
+<p class="lead">Изменение цен с ноября 2025 по ноябрь 2026. Еда за год подорожала на 8,7%, услуги — на 18,4%.</p>
+<div class="prices">
+<div class="panel"><div id="pr"></div>
+<p class="src">Источник: Национальное бюро статистики, в пересказе <a href="https://logos-pres.md/noutati/inflatia-anuala-in-luna-noiembrie-a-fost-de-115-contributia-principala-a-venit-din-partea-tarifelor-si-a-resurselor-energetice/">Logos Press</a>.</p></div>
+<div>
+<div class="cheap" id="ch"><h3>Что подешевело</h3></div>
+<div class="month"><small>За один ноябрь цены выросли на</small><b>1,0%</b><small>Овощи за месяц +15,3%, уголь +55,6%, электричество +3,8% с 27 ноября</small></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.opp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.opp .num{font-size:38px;color:var(--hot);line-height:1}
+.opp h3{margin:0;font-size:20px}
+.opp p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.opps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vozmozhnosti"><div class="wrap">
+<h2>Финансовые возможности этой недели</h2>
+<p class="lead">Что изменилось в деньгах страны и как это использовать.</p>
+<div class="opps">
+<div class="opp"><span class="num">10%</span><h3>Депозиты подросли</h3><p>Шесть банков уже дают 8,5–10% в леях на год. Летом лучшие ставки были около 6%. Высокие ставки обычно держатся, пока НБМ не снизит учётную ставку.</p></div>
+<div class="opp"><span class="num">11%</span><h3>Учётная ставка без изменений</h3><p>НБМ оставил её 17 декабря. Для кредитов с плавающей ставкой это значит: ежемесячный платёж пока не вырастет из-за НБМ. Новые кредиты остаются дорогими.</p></div>
+<div class="opp"><span class="num">−13%</span><h3>Бензин за месяц подешевел</h3><p>В ноябре бензин стал дешевле на 13%, дизель — на 4,1%. Но за год бензин всё равно дороже на 25,3%, дизель — на 64,5%.</p></div>
+</div>
+</div></section>
+
+<style>
+.save{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.big{font:600 clamp(40px,6vw,64px)/1 "Space Grotesk",sans-serif;color:var(--hot);margin:8px 0}
+.tips{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.tips li{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tips b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.save{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ekonomiya"><div class="wrap">
+<h2>Сколько ты теряешь, держа деньги дома</h2>
+<p class="lead">Наличные под матрасом за год теряют часть покупательной силы. Посчитай свою сумму и сравни с лучшим депозитом.</p>
+<div class="save">
+<div class="panel">
+<div class="row2">
+<div><label for="sAmt">Сбережения, лей</label><input id="sAmt" type="number" inputmode="decimal" min="0" value="30000"></div>
+<div><label for="sYrs">Срок, лет</label><select id="sYrs"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></div>
+</div>
+<label style="margin-top:18px">Дома теряешь покупательную силу</label>
+<div class="big" id="sLoss"></div>
+<div class="out"><small>На лучшем депозите (10%, после налога) ты бы потерял только</small><b class="num" id="sDep"></b><small id="sNote"></small></div>
+<p class="src">Расчёт при инфляции 11,5% в год, как в ноябре 2026. Будущая инфляция может быть другой.</p>
+</div>
+<div>
+<h3 style="margin:0 0 14px;font-size:22px">Как отличить настоящую скидку</h3>
+<ul class="tips">
+<li><b>Запомни цену заранее</b>Сфотографируй ценник за 2–3 недели до распродажи. Часто «скидку» делают от поднятой цены.</li>
+<li><b>Считай цену за килограмм</b>Акция «2+1» выгодна, только если цена за кг или литр ниже обычной.</li>
+<li><b>Меняй валюту в банке, а не на улице</b>Курсы в разных обменниках сильно отличаются, а у банка они на виду и их легко сравнить.</li>
+<li><b>Не держи сбережения на карте без процентов</b>Даже накопительный счёт лучше нуля, когда цены растут на 11,5%.</li>
+</ul>
+<p class="src">Советы основаны на рекомендациях <a href="https://consumator.gov.md/ro/print/pdf/node/797">Инспектората по защите прав потребителей</a>. Ежедневные скидки магазинов Молдовы скоро добавим: сейчас у нас нет проверенных данных о них.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#9fd2e2;padding:40px 0;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+footer b{color:#fff;font:600 20px "Space Grotesk",sans-serif}
+footer ul{margin:8px 0 0;padding-left:18px;columns:2}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer ul{columns:1}}
+</style>
+<footer><div class="wrap">
+<div><b>Money Radar</b><p>Деньги в Молдове по официальным данным. Сайт информирует, а не даёт финансовых советов: решения принимай сам и проверяй условия в банке.</p></div>
+<div>Источники:
+<ul>
+<li><a href="https://bnm.md/ro/print/node/50252">НБМ — официальные курсы</a></li>
+<li><a href="https://bnm.md/ro/printpdf/content/decizia-de-politica-monetara-17122026">НБМ — учётная ставка</a></li>
+<li><a href="https://allratestoday.com/bank-exchange-rate-api/md/">AllRatesToday — курсы банков</a></li>
+<li><a href="https://www.finmarket.md/depozite">finmarket.md — депозиты</a></li>
+<li><a href="https://logos-pres.md/noutati/inflatia-anuala-in-luna-noiembrie-a-fost-de-115-contributia-principala-a-venit-din-partea-tarifelor-si-a-resurselor-energetice/">Logos Press — инфляция и цены</a></li>
+<li><a href="https://consumator.gov.md/ro/print/pdf/node/797">Защита потребителей</a></li>
+</ul></div>
+</div></footer>
+
+<script>
+{
+const NBM_USD=18.7461, INFL=11.5, TAX=0.06;
+const FX=[
+ {b:"maib",buy:18.50,sell:18.90,d:"20.12"},
+ {b:"Moldindconbank",buy:18.58,sell:18.95,d:"20.12"},
+ {b:"OTP Bank",buy:18.62,sell:18.96,d:"17.12"},
+ {b:"Victoriabank",buy:18.60,sell:18.97,d:"19.12"},
+ {b:"FinComBank",buy:18.63,sell:18.94,d:"17.12"},
+ {b:"ProCredit Bank",buy:18.54,sell:18.90,d:"20.12"},
+ {b:"EuroCreditBank",buy:18.57,sell:18.82,d:"18.12"}
+];
+const DEP=[
+ {b:"EuroCreditBank",p:"Depozit Sigur, 13 мес.",r:10.00,m:1000},
+ {b:"Comerțbank",p:"Depozit GOTIC",r:9.35,m:1000},
+ {b:"FinComBank",p:"Stabil+ Fix, 13 мес.",r:9.00,m:1000},
+ {b:"Energbank",p:"ENERGO-Fix, онлайн",r:9.00,m:1000},
+ {b:"Moldindconbank",p:"Depozit Maestro",r:8.50,m:1000},
+ {b:"Victoriabank",p:"Alături VB",r:8.50,m:5000},
+ {b:"maib",p:"Maib Classic",r:8.00,m:1000},
+ {b:"Intesa Sanpaolo",p:"CLASSICO FIX",r:8.00,m:1000},
+ {b:"ProCredit Bank",p:"ProClassic",r:5.25,m:20000},
+ {b:"OTP Bank",p:"SMART, 13 мес.",r:5.00,m:5000}
+];
+const PR=[["Уголь",99.2],["Дизель",64.5],["Природный газ",56.2],["Сжиженный газ",51.9],["Овощи",38.3],["Тепло",33.7],["Электричество",28.3],["Транспорт",28.1],["Бензин",25.3],["Фрукты",11.1],["Вода",10.4],["Обувь",5.2],["Одежда",4.9],["Лекарства",3.8]];
+const CH=[["Яйца","за год","−10,0%"],["Сахар","за год","−0,6%"],["Бензин","за ноябрь","−13,0%"],["Дизель","за ноябрь","−4,1%"]];
+const $=i=>document.getElementById(i);
+const f2=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=n=>Math.round(n).toLocaleString("ru-RU");
+const pct=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:2})+"%";
+
+// currency table
+const maxBuy=Math.max(...FX.map(x=>x.buy)), minSell=Math.min(...FX.map(x=>x.sell));
+$("fx").tBodies[0].innerHTML=FX.map(x=>`<tr class="${x.buy===maxBuy||x.sell===minSell?'best':''}"><td>${x.b}<span class="old">обновлено ${x.d}</span></td><td>${f2(x.buy)}${x.buy===maxBuy?'<span class="tag">лучше</span>':''}</td><td>${f2(x.sell)}${x.sell===minSell?'<span class="tag">лучше</span>':''}</td><td>${f2(x.sell-x.buy)}</td></tr>`).join("");
+let mode="sell";
+function fx(){
+ const a=Math.max(0,+$("amt").value||0);
+ if(mode==="sell"){
+  const best=FX.reduce((p,c)=>c.buy>p.buy?c:p), worst=FX.reduce((p,c)=>c.buy<p.buy?c:p);
+  $("bestName").textContent=best.b; $("bestRate").textContent=f2(best.buy);
+  $("outLbl").textContent="Получите в лучшем банке"; $("outVal").textContent=f2(a*best.buy)+" лей";
+  $("outGain").textContent="на "+f2(a*(best.buy-worst.buy))+" лей больше, чем в "+worst.b;
+ }else{
+  const best=FX.reduce((p,c)=>c.sell<p.sell?c:p), worst=FX.reduce((p,c)=>c.sell>p.sell?c:p);
+  $("bestName").textContent=best.b; $("bestRate").textContent=f2(best.sell);
+  $("outLbl").textContent="Заплатите в лучшем банке"; $("outVal").textContent=f2(a*best.sell)+" лей";
+  $("outGain").textContent="на "+f2(a*(worst.sell-best.sell))+" лей меньше, чем в "+worst.b;
+ }
+}
+for(const [id,m] of [["mSell","sell"],["mBuy","buy"]]) $(id).addEventListener("click",()=>{mode=m;$("mSell").setAttribute("aria-pressed",m==="sell");$("mBuy").setAttribute("aria-pressed",m==="buy");fx()});
+$("amt").addEventListener("input",fx); fx();
+
+// deposits
+const scale=12;
+$("dep").innerHTML=DEP.map((x,i)=>`<div class="bar"><div class="n">${x.b}<small>${x.p} · от ${f0(x.m)} лей</small></div><div class="t"><div class="f ${i===0?'top':''}" style="width:${x.r/scale*100}%"></div><div class="infl" style="left:${INFL/scale*100}%"></div></div><div class="v">${pct(x.r)}</div></div>`).join("");
+$("dBank").innerHTML=DEP.map((x,i)=>`<option value="${i}">${x.b} — ${pct(x.r)}</option>`).join("");
+function dep(){
+ const a=Math.max(0,+$("dAmt").value||0), d=DEP[+$("dBank").value||0];
+ const net=d.r*(1-TAX), inc=a*net/100, real=net-INFL;
+ $("dOut").textContent="+"+f0(inc)+" лей";
+ $("dNote").textContent=a<d.m?"Минимальная сумма в этом банке — "+f0(d.m)+" лей":"Через год на счету: "+f0(a+inc)+" лей";
+ $("rNet").textContent=pct(net);
+ const r=$("rReal"); r.textContent=(real>0?"+":"")+pct(real).replace("-","−"); r.className=real<0?"neg":"pos";
+}
+$("dAmt").addEventListener("input",dep); $("dBank").addEventListener("change",dep); dep();
+
+// prices
+const pmax=PR[0][1];
+$("pr").innerHTML=PR.map(([n,v])=>`<div class="pb"><div>${n}</div><div class="t"><div class="f" style="width:${v/pmax*100}%"></div></div><div class="v">+${pct(v)}</div></div>`).join("");
+$("ch").insertAdjacentHTML("beforeend",CH.map(([n,w,v])=>`<div><span>${n} <span class="old" style="display:inline">${w}</span></span><b>${v}</b></div>`).join(""));
+
+// savings
+function sv(){
+ const a=Math.max(0,+$("sAmt").value||0), y=+$("sYrs").value;
+ const keep=a/((1+INFL/100)**y);
+ $("sLoss").textContent="−"+f0(a-keep)+" лей";
+ const depNet=DEP[0].r*(1-TAX)/100, withDep=a*((1+depNet)**y), depKeep=withDep/((1+INFL/100)**y);
+ $("sDep").textContent="−"+f0(Math.max(0,a-depKeep))+" лей";
+ $("sNote").textContent="Разница за "+y+" "+(y===1?"год":y<5?"года":"лет")+": "+f0(depKeep-keep)+" лей в твою пользу";
+}
+$("sAmt").addEventListener("input",sv); $("sYrs").addEventListener("change",sv); sv();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
