@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nicolaebalaban9-ux.github.io/money-radar/sitemap.xml
