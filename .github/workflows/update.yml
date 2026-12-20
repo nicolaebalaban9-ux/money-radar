@@ -1,0 +1,23 @@
+name: Update rates
+on:
+  schedule:
+    - cron: "17 8 * * *"   # every day ~10:17 Chisinau time (after NBM publishes)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/update.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "money-radar-bot"
+          git config user.email "money-radar-bot@users.noreply.github.com"
+          git commit -am "Обновление курсов $(date +%F)"
+          git push

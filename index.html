@@ -70,12 +70,12 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <section class="hero" id="top"><div class="wrap grid">
 <div>
-<div class="date">Данные на 20 декабря 2026</div>
+<div class="date" id="liveDate">Данные на 20 декабря 2026</div>
 <h1>Цены растут на <b>11,5%</b> в год. Узнай, где твои деньги не тают.</h1>
 <p>Курсы валют, ставки банков и цены в Молдове на одной странице, по официальным данным. Посчитай, где выгоднее обменять, куда положить и сколько можно сэкономить.</p>
 <div class="figs">
-<div class="fig"><span>Евро, курс НБМ</span><b class="num">20,0621</b><small>лей за 1 €</small></div>
-<div class="fig"><span>Доллар, курс НБМ</span><b class="num">18,7461</b><small>лей за 1 $</small></div>
+<div class="fig"><span>Евро, курс НБМ</span><b class="num" id="eurH">20,0621</b><small>лей за 1 €</small></div>
+<div class="fig"><span>Доллар, курс НБМ</span><b class="num" id="usdH">18,7461</b><small>лей за 1 $</small></div>
 <div class="fig hot"><span>Инфляция за год</span><b class="num">11,5%</b><small>ноябрь 2026</small></div>
 <div class="fig"><span>Лучший депозит</span><b class="num">10,0%</b><small>в леях, 13 месяцев</small></div>
 </div>
@@ -135,7 +135,7 @@ tr.best td{font-weight:600}
 <div><label>Курс</label><div id="bestRate" class="num" style="font-size:18px;padding-top:12px"></div></div>
 </div>
 <div class="out"><small id="outLbl">Получите в лучшем банке</small><b class="num" id="outVal"></b><small id="outGain"></small></div>
-<p class="src">Евро по банкам пока не сравниваем: для него проверенных данных на сегодня нет. Официальный курс: 1 € = 20,0621 лей.</p>
+<p class="src">Евро по банкам пока не сравниваем: для него проверенных данных на сегодня нет. Официальный курс: 1 € = <span id="eurT">20,0621</span> лей.</p>
 </div>
 <div class="panel">
 <h3>Курс доллара в банках</h3>
@@ -288,16 +288,9 @@ footer ul{margin:8px 0 0;padding-left:18px;columns:2}
 
 <script>
 {
-const NBM_USD=18.7461, INFL=11.5, TAX=0.06;
-const FX=[
- {b:"maib",buy:18.50,sell:18.90,d:"20.12"},
- {b:"Moldindconbank",buy:18.58,sell:18.95,d:"20.12"},
- {b:"OTP Bank",buy:18.62,sell:18.96,d:"17.12"},
- {b:"Victoriabank",buy:18.60,sell:18.97,d:"19.12"},
- {b:"FinComBank",buy:18.63,sell:18.94,d:"17.12"},
- {b:"ProCredit Bank",buy:18.54,sell:18.90,d:"20.12"},
- {b:"EuroCreditBank",buy:18.57,sell:18.82,d:"18.12"}
-];
+const INFL=11.5, TAX=0.06;
+/*LIVE*/const LIVE={"date":"2026-12-20","eur":20.0621,"usd":18.7461,"fx":[{"b":"maib","buy":18.50,"sell":18.90,"d":"20.12"},{"b":"Moldindconbank","buy":18.58,"sell":18.95,"d":"20.12"},{"b":"OTP Bank","buy":18.62,"sell":18.96,"d":"17.12"},{"b":"Victoriabank","buy":18.60,"sell":18.97,"d":"19.12"},{"b":"FinComBank","buy":18.63,"sell":18.94,"d":"17.12"},{"b":"ProCredit Bank","buy":18.54,"sell":18.90,"d":"20.12"},{"b":"EuroCreditBank","buy":18.57,"sell":18.82,"d":"18.12"}]};/*END*/
+const FX=LIVE.fx;
 const DEP=[
  {b:"EuroCreditBank",p:"Depozit Sigur, 13 мес.",r:10.00,m:1000},
  {b:"Comerțbank",p:"Depozit GOTIC",r:9.35,m:1000},
@@ -315,6 +308,9 @@ const CH=[["Яйца","за год","−10,0%"],["Сахар","за год","−
 const $=i=>document.getElementById(i);
 const f2=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
 const f0=n=>Math.round(n).toLocaleString("ru-RU");
+const f4=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:4,maximumFractionDigits:4});
+{const [y,m,d]=LIVE.date.split("-").map(Number);$("liveDate").textContent="Данные на "+new Date(y,m-1,d).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(" г.","");
+$("eurH").textContent=f4(LIVE.eur);$("usdH").textContent=f4(LIVE.usd);$("eurT").textContent=f4(LIVE.eur);}
 const pct=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:2})+"%";
 
 // currency table
